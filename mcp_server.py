@@ -217,6 +217,6 @@ if __name__ == "__main__":
     if REQUIRE_AUTH and not API_KEY:
         print("WARNING: --auth flag set but API_KEY env var is empty!")
     if transport == "sse":
-        mcp.run(transport="sse")
+        mcp.run(transport="streamable-http")
     else:
         mcp.run(transport="stdio")
