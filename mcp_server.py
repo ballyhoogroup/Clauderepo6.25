@@ -1,84 +1,214 @@
-import httpx
+"""
+Company Database MCP Server
+- 100 fake companies, 5 columns: name, industry, annual_revenue_usd, employees, hq_city
+- Tools for each data point + cross-field search
+- Run public (no auth):  python mcp_server.py
+- Run with auth:         API_KEY=secret python mcp_server.py --auth
+"""
 import json
-from datetime import datetime
+import os
+import sys
+from pathlib import Path
 from mcp.server.fastmcp import FastMCP
 
-mcp = FastMCP("My MCP App")
+# ---------- load data ----------
+DATA_FILE = Path(__file__).parent / "companies.json"
+with open(DATA_FILE) as f:
+    COMPANIES: list[dict] = json.load(f)
+
+# ---------- auth mode ----------
+REQUIRE_AUTH = "--auth" in sys.argv
+API_KEY = os.environ.get("API_KEY", "")
+
+mcp = FastMCP(
+    "Company Database",
+    instructions=(
+        "Search and filter a database of 100 companies. "
+        "Each company has: id, name, industry, annual_revenue_usd, employees, hq_city."
+    ),
+)
+
+# ----- auth guard (used when --auth flag is set) -----
+def _check_key(api_key: str | None = None) -> str | None:
+    """Return error string if auth fails, None if ok."""
+    if not REQUIRE_AUTH:
+        return None
+    if not api_key or api_key != API_KEY:
+        return "Unauthorized: provide a valid api_key argument."
+    return None
 
 
+# ============================================================
+# TOOL 1 — list / search by name
+# ============================================================
 @mcp.tool()
-def get_current_time(timezone: str = "UTC") -> str:
-    """Get the current date and time. Optionally specify a timezone name."""
-    now = datetime.utcnow()
-    return f"Current UTC time: {now.strftime('%Y-%m-%d %H:%M:%S')} (timezone requested: {timezone})"
+def search_companies(
+    query: str = "",
+    api_key: str = "",
+) -> str:
+    """Search companies by name (partial, case-insensitive). Returns matching companies."""
+    if err := _check_key(api_key):
+        return err
+    q = query.lower()
+    results = [c for c in COMPANIES if q in c["name"].lower()] if q else COMPANIES
+    return _fmt(results)
 
 
+# ============================================================
+# TOOL 2 — filter by industry
+# ============================================================
 @mcp.tool()
-def calculate(expression: str) -> str:
-    """Safely evaluate a mathematical expression. Example: '2 + 2 * 10'"""
-    allowed = set("0123456789+-*/(). ")
-    if not all(c in allowed for c in expression):
-        return "Error: only basic math operators allowed (+, -, *, /, parentheses, numbers)"
-    try:
-        result = eval(expression, {"__builtins__": {}})  # noqa: S307
-        return f"{expression} = {result}"
-    except Exception as e:
-        return f"Error evaluating expression: {e}"
+def filter_by_industry(
+    industry: str,
+    api_key: str = "",
+) -> str:
+    """
+    Filter companies by industry.
+    Available: SaaS, FinTech, HealthTech, E-Commerce, Cybersecurity,
+               EdTech, PropTech, LogiTech, CleanTech, AdTech
+    """
+    if err := _check_key(api_key):
+        return err
+    results = [c for c in COMPANIES if c["industry"].lower() == industry.lower()]
+    return _fmt(results)
 
 
+# ============================================================
+# TOOL 3 — filter by revenue range
+# ============================================================
 @mcp.tool()
-def get_weather(city: str) -> str:
-    """Get current weather for a city using the Open-Meteo free API (no key required)."""
-    try:
-        geo_url = f"https://geocoding-api.open-meteo.com/v1/search?name={city}&count=1"
-        geo = httpx.get(geo_url, timeout=10).json()
-        if not geo.get("results"):
-            return f"City '{city}' not found."
-        loc = geo["results"][0]
-        lat, lon, name = loc["latitude"], loc["longitude"], loc["name"]
-        weather_url = (
-            f"https://api.open-meteo.com/v1/forecast"
-            f"?latitude={lat}&longitude={lon}"
-            f"&current=temperature_2m,weathercode,windspeed_10m"
-            f"&temperature_unit=celsius"
-        )
-        w = httpx.get(weather_url, timeout=10).json()
-        current = w["current"]
-        temp = current["temperature_2m"]
-        wind = current["windspeed_10m"]
-        code = current["weathercode"]
-        condition = _weather_code(code)
-        return f"{name}: {temp}°C, {condition}, wind {wind} km/h"
-    except Exception as e:
-        return f"Weather fetch error: {e}"
+def filter_by_revenue(
+    min_usd: float = 0,
+    max_usd: float = 1_000_000_000,
+    api_key: str = "",
+) -> str:
+    """Filter companies whose annual_revenue_usd falls within [min_usd, max_usd]."""
+    if err := _check_key(api_key):
+        return err
+    results = [c for c in COMPANIES if min_usd <= c["annual_revenue_usd"] <= max_usd]
+    results.sort(key=lambda c: c["annual_revenue_usd"], reverse=True)
+    return _fmt(results)
 
 
-def _weather_code(code: int) -> str:
-    codes = {
-        0: "Clear sky", 1: "Mainly clear", 2: "Partly cloudy", 3: "Overcast",
-        45: "Foggy", 48: "Icy fog", 51: "Light drizzle", 53: "Drizzle",
-        61: "Light rain", 63: "Rain", 65: "Heavy rain",
-        71: "Light snow", 73: "Snow", 75: "Heavy snow",
-        80: "Light showers", 81: "Showers", 82: "Heavy showers",
-        95: "Thunderstorm", 99: "Thunderstorm with hail",
+# ============================================================
+# TOOL 4 — filter by employee count
+# ============================================================
+@mcp.tool()
+def filter_by_employees(
+    min_employees: int = 0,
+    max_employees: int = 100_000,
+    api_key: str = "",
+) -> str:
+    """Filter companies by number of employees within [min_employees, max_employees]."""
+    if err := _check_key(api_key):
+        return err
+    results = [c for c in COMPANIES if min_employees <= c["employees"] <= max_employees]
+    results.sort(key=lambda c: c["employees"], reverse=True)
+    return _fmt(results)
+
+
+# ============================================================
+# TOOL 5 — filter by city
+# ============================================================
+@mcp.tool()
+def filter_by_city(
+    city: str,
+    api_key: str = "",
+) -> str:
+    """
+    Filter companies by headquarters city (partial match, case-insensitive).
+    E.g. 'New York', 'London', 'Berlin', 'Singapore', etc.
+    """
+    if err := _check_key(api_key):
+        return err
+    q = city.lower()
+    results = [c for c in COMPANIES if q in c["hq_city"].lower()]
+    return _fmt(results)
+
+
+# ============================================================
+# TOOL 6 — get single company by ID
+# ============================================================
+@mcp.tool()
+def get_company(
+    company_id: int,
+    api_key: str = "",
+) -> str:
+    """Get full details for a single company by its numeric ID (1–100)."""
+    if err := _check_key(api_key):
+        return err
+    match = next((c for c in COMPANIES if c["id"] == company_id), None)
+    if not match:
+        return f"No company found with id={company_id}"
+    return json.dumps(match, indent=2)
+
+
+# ============================================================
+# TOOL 7 — top N by revenue
+# ============================================================
+@mcp.tool()
+def top_companies_by_revenue(
+    n: int = 10,
+    api_key: str = "",
+) -> str:
+    """Return the top N companies ranked by annual revenue (highest first)."""
+    if err := _check_key(api_key):
+        return err
+    n = max(1, min(n, 100))
+    results = sorted(COMPANIES, key=lambda c: c["annual_revenue_usd"], reverse=True)[:n]
+    return _fmt(results)
+
+
+# ============================================================
+# TOOL 8 — summary stats
+# ============================================================
+@mcp.tool()
+def database_summary(api_key: str = "") -> str:
+    """Return aggregate statistics for the entire company database."""
+    if err := _check_key(api_key):
+        return err
+    revenues = [c["annual_revenue_usd"] for c in COMPANIES]
+    employees = [c["employees"] for c in COMPANIES]
+    industries = {}
+    cities = {}
+    for c in COMPANIES:
+        industries[c["industry"]] = industries.get(c["industry"], 0) + 1
+        cities[c["hq_city"]] = cities.get(c["hq_city"], 0) + 1
+    stats = {
+        "total_companies": len(COMPANIES),
+        "revenue": {
+            "min_usd": round(min(revenues), 2),
+            "max_usd": round(max(revenues), 2),
+            "avg_usd": round(sum(revenues) / len(revenues), 2),
+        },
+        "employees": {
+            "min": min(employees),
+            "max": max(employees),
+            "avg": round(sum(employees) / len(employees)),
+        },
+        "by_industry": dict(sorted(industries.items(), key=lambda x: -x[1])),
+        "by_city": dict(sorted(cities.items(), key=lambda x: -x[1])),
     }
-    return codes.get(code, f"Weather code {code}")
+    return json.dumps(stats, indent=2)
 
 
-@mcp.tool()
-def word_count(text: str) -> str:
-    """Count words, characters, and sentences in a piece of text."""
-    words = len(text.split())
-    chars = len(text)
-    chars_no_spaces = len(text.replace(" ", ""))
-    sentences = text.count(".") + text.count("!") + text.count("?")
-    return json.dumps({
-        "words": words,
-        "characters": chars,
-        "characters_no_spaces": chars_no_spaces,
-        "sentences": sentences,
-    }, indent=2)
+# ---------- helpers ----------
+def _fmt(companies: list[dict]) -> str:
+    if not companies:
+        return "No companies matched your query."
+    lines = [f"Found {len(companies)} companies:\n"]
+    for c in companies:
+        lines.append(
+            f"  [{c['id']}] {c['name']} | {c['industry']} | "
+            f"${c['annual_revenue_usd']:,.0f} rev | "
+            f"{c['employees']} employees | {c['hq_city']}"
+        )
+    return "\n".join(lines)
 
 
 if __name__ == "__main__":
+    mode = "AUTHENTICATED" if REQUIRE_AUTH else "PUBLIC (no auth)"
+    print(f"Starting Company Database MCP server [{mode}]")
+    if REQUIRE_AUTH and not API_KEY:
+        print("WARNING: --auth flag set but API_KEY env var is empty!")
     mcp.run(transport="stdio")

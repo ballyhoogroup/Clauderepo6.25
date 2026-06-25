@@ -1,42 +1,80 @@
-# Simple MCP App
+# Company Database MCP Server
 
-A Model Context Protocol (MCP) server with 4 ready-to-use tools, compatible with ChatGPT, Claude, and any MCP-supporting client.
+A Model Context Protocol (MCP) server backed by 100 fake companies with 5 columns each.
+Works with ChatGPT Connectors, Claude Desktop, and any MCP-compatible client.
 
-## Tools
+## Database Schema
+
+| Column | Type | Example |
+|---|---|---|
+| `id` | int | 1 |
+| `name` | string | "NovaLabs Corp" |
+| `industry` | string | "SaaS" |
+| `annual_revenue_usd` | float | 70199195.30 |
+| `employees` | int | 844 |
+| `hq_city` | string | "London" |
+
+## MCP Tools
 
 | Tool | Description |
 |---|---|
-| `get_current_time` | Returns current UTC time |
-| `calculate` | Evaluates math expressions safely |
-| `get_weather` | Live weather for any city (no API key needed) |
-| `word_count` | Counts words, chars, and sentences in text |
+| `search_companies` | Search by company name (partial match) |
+| `filter_by_industry` | Filter by industry vertical |
+| `filter_by_revenue` | Filter by revenue range (min/max USD) |
+| `filter_by_employees` | Filter by headcount range |
+| `filter_by_city` | Filter by HQ city |
+| `get_company` | Get full details by company ID |
+| `top_companies_by_revenue` | Top N companies by revenue |
+| `database_summary` | Aggregate stats across all 100 companies |
 
 ## Setup
 
 ```bash
 pip install -r requirements.txt
+python generate_data.py   # creates companies.json
 ```
 
-## Run the MCP server
+## Running the server
+
+### Public mode (no authentication)
 
 ```bash
 python mcp_server.py
 ```
 
-Or via the MCP CLI (recommended for testing):
+All tools accept calls without any credentials.
+
+### Private mode (API key required)
 
 ```bash
-mcp dev mcp_server.py
+API_KEY=mysecretkey python mcp_server.py --auth
 ```
+
+Every tool requires an `api_key` argument matching the `API_KEY` env var.
+Calls with a missing or wrong key return `"Unauthorized: provide a valid api_key argument."`
+
+### HTTP/SSE mode (for remote access)
+
+```bash
+# Public
+mcp run mcp_server.py --transport sse --port 8000
+
+# Authenticated
+API_KEY=mysecretkey mcp run mcp_server.py --transport sse --port 8000 --auth
+```
+
+Connect ChatGPT to: `http://localhost:8000/sse`
 
 ## Connect to ChatGPT
 
 ChatGPT supports MCP via its **Connectors** feature (ChatGPT Plus/Team/Enterprise).
 
-1. Go to **ChatGPT → Settings → Connectors → Add MCP Server**
-2. Set the command to: `python /path/to/mcp_server.py`
-3. Transport: **stdio**
-4. Save and start a new chat — the tools will be available automatically.
+1. **ChatGPT → Settings → Connectors → Add MCP Server**
+2. Command: `python /absolute/path/to/mcp_server.py`
+3. Transport: `stdio`
+4. Save and open a new chat — all 8 tools appear automatically.
+
+For authenticated mode, set `API_KEY=...` in your environment before running.
 
 ## Connect to Claude Desktop
 
@@ -45,22 +83,28 @@ Add to `claude_desktop_config.json`:
 ```json
 {
   "mcpServers": {
-    "my-mcp-app": {
+    "company-db": {
       "command": "python",
-      "args": ["/absolute/path/to/mcp_server.py"]
+      "args": ["/absolute/path/to/mcp_server.py"],
+      "env": {
+        "API_KEY": "mysecretkey"
+      }
     }
   }
 }
 ```
 
-## Deploy as HTTP server (for remote access)
+Add `"--auth"` to `args` to enable authentication enforcement.
+
+## Testing with MCP CLI
 
 ```bash
-# Install with SSE support
-pip install "mcp[cli]"
+# Inspect tools
+mcp dev mcp_server.py
 
-# Run with SSE transport instead of stdio
-mcp run mcp_server.py --transport sse --port 8000
+# Test a tool call directly
+mcp run mcp_server.py call filter_by_industry '{"industry": "SaaS"}'
+
+# Test auth mode
+API_KEY=secret mcp run mcp_server.py --auth call search_companies '{"query": "Nova", "api_key": "secret"}'
 ```
-
-Then point ChatGPT or any MCP client to `http://localhost:8000/sse`.

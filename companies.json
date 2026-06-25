@@ -1,0 +1,802 @@
+[
+  {
+    "id": 1,
+    "name": "NovaLabs Corp",
+    "industry": "E-Commerce",
+    "annual_revenue_usd": 70199195.3,
+    "employees": 844,
+    "hq_city": "London"
+  },
+  {
+    "id": 2,
+    "name": "DriftWorks Inc",
+    "industry": "SaaS",
+    "annual_revenue_usd": 47300772.31,
+    "employees": 1910,
+    "hq_city": "Atlanta"
+  },
+  {
+    "id": 3,
+    "name": "SparkLabs Group",
+    "industry": "E-Commerce",
+    "annual_revenue_usd": 224879918.62,
+    "employees": 2283,
+    "hq_city": "Berlin"
+  },
+  {
+    "id": 4,
+    "name": "ApexSystems Ltd",
+    "industry": "Cybersecurity",
+    "annual_revenue_usd": 78162010.16,
+    "employees": 2762,
+    "hq_city": "San Francisco"
+  },
+  {
+    "id": 5,
+    "name": "NovaTech",
+    "industry": "EdTech",
+    "annual_revenue_usd": 302061152.67,
+    "employees": 360,
+    "hq_city": "Toronto"
+  },
+  {
+    "id": 6,
+    "name": "BoltVentures",
+    "industry": "PropTech",
+    "annual_revenue_usd": 39860698.94,
+    "employees": 2406,
+    "hq_city": "Singapore"
+  },
+  {
+    "id": 7,
+    "name": "SparkIO Inc",
+    "industry": "SaaS",
+    "annual_revenue_usd": 330801027.62,
+    "employees": 2375,
+    "hq_city": "San Francisco"
+  },
+  {
+    "id": 8,
+    "name": "ZenWorks",
+    "industry": "LogiTech",
+    "annual_revenue_usd": 318024379.91,
+    "employees": 2993,
+    "hq_city": "Austin"
+  },
+  {
+    "id": 9,
+    "name": "PeakIO",
+    "industry": "Cybersecurity",
+    "annual_revenue_usd": 351059246.57,
+    "employees": 589,
+    "hq_city": "Miami"
+  },
+  {
+    "id": 10,
+    "name": "FluxVentures Corp",
+    "industry": "LogiTech",
+    "annual_revenue_usd": 190037993.16,
+    "employees": 4567,
+    "hq_city": "Chicago"
+  },
+  {
+    "id": 11,
+    "name": "PeakLabs",
+    "industry": "SaaS",
+    "annual_revenue_usd": 402620377.49,
+    "employees": 3291,
+    "hq_city": "Seattle"
+  },
+  {
+    "id": 12,
+    "name": "NovaCloud Ltd",
+    "industry": "E-Commerce",
+    "annual_revenue_usd": 327891613.31,
+    "employees": 3246,
+    "hq_city": "Sydney"
+  },
+  {
+    "id": 13,
+    "name": "BoltSystems",
+    "industry": "E-Commerce",
+    "annual_revenue_usd": 372621996.55,
+    "employees": 4420,
+    "hq_city": "Seattle"
+  },
+  {
+    "id": 14,
+    "name": "SparkTech Group",
+    "industry": "EdTech",
+    "annual_revenue_usd": 110050719.2,
+    "employees": 1138,
+    "hq_city": "Atlanta"
+  },
+  {
+    "id": 15,
+    "name": "BoltWorks Inc",
+    "industry": "HealthTech",
+    "annual_revenue_usd": 313909297.83,
+    "employees": 3463,
+    "hq_city": "Miami"
+  },
+  {
+    "id": 16,
+    "name": "NovaTech",
+    "industry": "LogiTech",
+    "annual_revenue_usd": 264792615.38,
+    "employees": 4537,
+    "hq_city": "Singapore"
+  },
+  {
+    "id": 17,
+    "name": "ApexWorks Ltd",
+    "industry": "EdTech",
+    "annual_revenue_usd": 56220310.71,
+    "employees": 3566,
+    "hq_city": "Austin"
+  },
+  {
+    "id": 18,
+    "name": "BoltLabs Ltd",
+    "industry": "CleanTech",
+    "annual_revenue_usd": 381100118.43,
+    "employees": 4163,
+    "hq_city": "Sydney"
+  },
+  {
+    "id": 19,
+    "name": "NovaHub Corp",
+    "industry": "HealthTech",
+    "annual_revenue_usd": 187269969.37,
+    "employees": 1328,
+    "hq_city": "Atlanta"
+  },
+  {
+    "id": 20,
+    "name": "DriftLabs Group",
+    "industry": "SaaS",
+    "annual_revenue_usd": 56377928.8,
+    "employees": 2978,
+    "hq_city": "Sydney"
+  },
+  {
+    "id": 21,
+    "name": "ArcCloud",
+    "industry": "AdTech",
+    "annual_revenue_usd": 473501247.93,
+    "employees": 706,
+    "hq_city": "Toronto"
+  },
+  {
+    "id": 22,
+    "name": "BoltWorks Corp",
+    "industry": "HealthTech",
+    "annual_revenue_usd": 330045535.96,
+    "employees": 4508,
+    "hq_city": "Austin"
+  },
+  {
+    "id": 23,
+    "name": "ArcVentures Group",
+    "industry": "E-Commerce",
+    "annual_revenue_usd": 464492289.75,
+    "employees": 1652,
+    "hq_city": "Toronto"
+  },
+  {
+    "id": 24,
+    "name": "ArcTech Ltd",
+    "industry": "LogiTech",
+    "annual_revenue_usd": 449857235.28,
+    "employees": 3703,
+    "hq_city": "San Francisco"
+  },
+  {
+    "id": 25,
+    "name": "ZenCloud",
+    "industry": "SaaS",
+    "annual_revenue_usd": 294360204.87,
+    "employees": 1890,
+    "hq_city": "Miami"
+  },
+  {
+    "id": 26,
+    "name": "ZenLabs",
+    "industry": "SaaS",
+    "annual_revenue_usd": 114856421.01,
+    "employees": 262,
+    "hq_city": "Singapore"
+  },
+  {
+    "id": 27,
+    "name": "PeakWorks Ltd",
+    "industry": "LogiTech",
+    "annual_revenue_usd": 107511285.28,
+    "employees": 1088,
+    "hq_city": "Toronto"
+  },
+  {
+    "id": 28,
+    "name": "SparkDigital",
+    "industry": "LogiTech",
+    "annual_revenue_usd": 403844750.38,
+    "employees": 1564,
+    "hq_city": "San Francisco"
+  },
+  {
+    "id": 29,
+    "name": "NovaTech",
+    "industry": "PropTech",
+    "annual_revenue_usd": 233778821.68,
+    "employees": 448,
+    "hq_city": "London"
+  },
+  {
+    "id": 30,
+    "name": "NovaLabs",
+    "industry": "EdTech",
+    "annual_revenue_usd": 400395959.18,
+    "employees": 900,
+    "hq_city": "Chicago"
+  },
+  {
+    "id": 31,
+    "name": "ZenCloud Corp",
+    "industry": "PropTech",
+    "annual_revenue_usd": 92152273.88,
+    "employees": 3794,
+    "hq_city": "Chicago"
+  },
+  {
+    "id": 32,
+    "name": "NovaAI Inc",
+    "industry": "SaaS",
+    "annual_revenue_usd": 326246374.55,
+    "employees": 4433,
+    "hq_city": "Singapore"
+  },
+  {
+    "id": 33,
+    "name": "ApexWorks Corp",
+    "industry": "HealthTech",
+    "annual_revenue_usd": 203503821.95,
+    "employees": 3948,
+    "hq_city": "Chicago"
+  },
+  {
+    "id": 34,
+    "name": "CoreLabs",
+    "industry": "SaaS",
+    "annual_revenue_usd": 492661767.47,
+    "employees": 2177,
+    "hq_city": "Sydney"
+  },
+  {
+    "id": 35,
+    "name": "BoltHub",
+    "industry": "CleanTech",
+    "annual_revenue_usd": 331104720.32,
+    "employees": 3991,
+    "hq_city": "Austin"
+  },
+  {
+    "id": 36,
+    "name": "ZenHub",
+    "industry": "SaaS",
+    "annual_revenue_usd": 289800555.26,
+    "employees": 4446,
+    "hq_city": "New York"
+  },
+  {
+    "id": 37,
+    "name": "PeakLabs",
+    "industry": "LogiTech",
+    "annual_revenue_usd": 251673766.27,
+    "employees": 4355,
+    "hq_city": "Austin"
+  },
+  {
+    "id": 38,
+    "name": "ApexVentures",
+    "industry": "HealthTech",
+    "annual_revenue_usd": 34726405.69,
+    "employees": 561,
+    "hq_city": "London"
+  },
+  {
+    "id": 39,
+    "name": "ZenTech",
+    "industry": "AdTech",
+    "annual_revenue_usd": 123484566.22,
+    "employees": 4875,
+    "hq_city": "New York"
+  },
+  {
+    "id": 40,
+    "name": "SparkWorks",
+    "industry": "AdTech",
+    "annual_revenue_usd": 282830848.46,
+    "employees": 2596,
+    "hq_city": "Sydney"
+  },
+  {
+    "id": 41,
+    "name": "ArcCloud Ltd",
+    "industry": "E-Commerce",
+    "annual_revenue_usd": 133174449.01,
+    "employees": 1077,
+    "hq_city": "London"
+  },
+  {
+    "id": 42,
+    "name": "ArcAI",
+    "industry": "FinTech",
+    "annual_revenue_usd": 5153070.71,
+    "employees": 4617,
+    "hq_city": "San Francisco"
+  },
+  {
+    "id": 43,
+    "name": "NovaVentures",
+    "industry": "Cybersecurity",
+    "annual_revenue_usd": 66662056.9,
+    "employees": 2864,
+    "hq_city": "Sydney"
+  },
+  {
+    "id": 44,
+    "name": "NovaCloud",
+    "industry": "HealthTech",
+    "annual_revenue_usd": 219373194.22,
+    "employees": 4455,
+    "hq_city": "Toronto"
+  },
+  {
+    "id": 45,
+    "name": "ArcDigital Inc",
+    "industry": "CleanTech",
+    "annual_revenue_usd": 150039686.72,
+    "employees": 853,
+    "hq_city": "Sydney"
+  },
+  {
+    "id": 46,
+    "name": "FluxHub",
+    "industry": "FinTech",
+    "annual_revenue_usd": 371337133.65,
+    "employees": 1278,
+    "hq_city": "Seattle"
+  },
+  {
+    "id": 47,
+    "name": "ArcDigital",
+    "industry": "EdTech",
+    "annual_revenue_usd": 102196857.51,
+    "employees": 2167,
+    "hq_city": "Atlanta"
+  },
+  {
+    "id": 48,
+    "name": "BoltHub Inc",
+    "industry": "FinTech",
+    "annual_revenue_usd": 317325081.43,
+    "employees": 2271,
+    "hq_city": "New York"
+  },
+  {
+    "id": 49,
+    "name": "ApexIO Ltd",
+    "industry": "HealthTech",
+    "annual_revenue_usd": 370744838.72,
+    "employees": 4524,
+    "hq_city": "Toronto"
+  },
+  {
+    "id": 50,
+    "name": "CoreVentures",
+    "industry": "FinTech",
+    "annual_revenue_usd": 472552944.05,
+    "employees": 1226,
+    "hq_city": "Atlanta"
+  },
+  {
+    "id": 51,
+    "name": "ApexIO Corp",
+    "industry": "PropTech",
+    "annual_revenue_usd": 64159036.88,
+    "employees": 2530,
+    "hq_city": "Boston"
+  },
+  {
+    "id": 52,
+    "name": "ApexIO",
+    "industry": "E-Commerce",
+    "annual_revenue_usd": 333633238.61,
+    "employees": 2902,
+    "hq_city": "Berlin"
+  },
+  {
+    "id": 53,
+    "name": "DriftTech Corp",
+    "industry": "E-Commerce",
+    "annual_revenue_usd": 432370545.26,
+    "employees": 1455,
+    "hq_city": "Sydney"
+  },
+  {
+    "id": 54,
+    "name": "CoreLabs",
+    "industry": "EdTech",
+    "annual_revenue_usd": 391302054.83,
+    "employees": 3377,
+    "hq_city": "Berlin"
+  },
+  {
+    "id": 55,
+    "name": "ZenHub",
+    "industry": "FinTech",
+    "annual_revenue_usd": 191579590.44,
+    "employees": 322,
+    "hq_city": "Singapore"
+  },
+  {
+    "id": 56,
+    "name": "BoltCloud",
+    "industry": "LogiTech",
+    "annual_revenue_usd": 175154383.01,
+    "employees": 1869,
+    "hq_city": "Chicago"
+  },
+  {
+    "id": 57,
+    "name": "ApexCloud",
+    "industry": "Cybersecurity",
+    "annual_revenue_usd": 432244294.54,
+    "employees": 2291,
+    "hq_city": "Boston"
+  },
+  {
+    "id": 58,
+    "name": "DriftTech Ltd",
+    "industry": "SaaS",
+    "annual_revenue_usd": 58113205.05,
+    "employees": 2144,
+    "hq_city": "Austin"
+  },
+  {
+    "id": 59,
+    "name": "SparkHub",
+    "industry": "AdTech",
+    "annual_revenue_usd": 217564597.4,
+    "employees": 2574,
+    "hq_city": "Los Angeles"
+  },
+  {
+    "id": 60,
+    "name": "SparkVentures",
+    "industry": "AdTech",
+    "annual_revenue_usd": 95444347.86,
+    "employees": 368,
+    "hq_city": "Toronto"
+  },
+  {
+    "id": 61,
+    "name": "CoreLabs Corp",
+    "industry": "EdTech",
+    "annual_revenue_usd": 215933051.11,
+    "employees": 2709,
+    "hq_city": "Miami"
+  },
+  {
+    "id": 62,
+    "name": "PeakWorks Ltd",
+    "industry": "CleanTech",
+    "annual_revenue_usd": 154987688.77,
+    "employees": 3350,
+    "hq_city": "Boston"
+  },
+  {
+    "id": 63,
+    "name": "CoreHub Corp",
+    "industry": "PropTech",
+    "annual_revenue_usd": 332632252.39,
+    "employees": 3110,
+    "hq_city": "London"
+  },
+  {
+    "id": 64,
+    "name": "FluxDigital Group",
+    "industry": "CleanTech",
+    "annual_revenue_usd": 416945722.07,
+    "employees": 2494,
+    "hq_city": "Seattle"
+  },
+  {
+    "id": 65,
+    "name": "ZenTech Ltd",
+    "industry": "LogiTech",
+    "annual_revenue_usd": 221172115.41,
+    "employees": 1755,
+    "hq_city": "Atlanta"
+  },
+  {
+    "id": 66,
+    "name": "BoltSystems Ltd",
+    "industry": "CleanTech",
+    "annual_revenue_usd": 332094991.23,
+    "employees": 2750,
+    "hq_city": "San Francisco"
+  },
+  {
+    "id": 67,
+    "name": "ZenHub",
+    "industry": "E-Commerce",
+    "annual_revenue_usd": 74103304.14,
+    "employees": 383,
+    "hq_city": "Chicago"
+  },
+  {
+    "id": 68,
+    "name": "BoltDigital Inc",
+    "industry": "LogiTech",
+    "annual_revenue_usd": 207513284.99,
+    "employees": 4720,
+    "hq_city": "Chicago"
+  },
+  {
+    "id": 69,
+    "name": "CoreAI",
+    "industry": "HealthTech",
+    "annual_revenue_usd": 328200976.55,
+    "employees": 50,
+    "hq_city": "Sydney"
+  },
+  {
+    "id": 70,
+    "name": "NovaTech",
+    "industry": "CleanTech",
+    "annual_revenue_usd": 232542667.34,
+    "employees": 4571,
+    "hq_city": "Chicago"
+  },
+  {
+    "id": 71,
+    "name": "NovaAI",
+    "industry": "LogiTech",
+    "annual_revenue_usd": 333955077.43,
+    "employees": 4583,
+    "hq_city": "Miami"
+  },
+  {
+    "id": 72,
+    "name": "PeakAI Group",
+    "industry": "CleanTech",
+    "annual_revenue_usd": 223233849.23,
+    "employees": 1308,
+    "hq_city": "Toronto"
+  },
+  {
+    "id": 73,
+    "name": "BoltAI",
+    "industry": "E-Commerce",
+    "annual_revenue_usd": 420011512.48,
+    "employees": 2276,
+    "hq_city": "Berlin"
+  },
+  {
+    "id": 74,
+    "name": "DriftAI Ltd",
+    "industry": "LogiTech",
+    "annual_revenue_usd": 39202935.26,
+    "employees": 2345,
+    "hq_city": "Chicago"
+  },
+  {
+    "id": 75,
+    "name": "ArcIO",
+    "industry": "CleanTech",
+    "annual_revenue_usd": 40748540.0,
+    "employees": 1240,
+    "hq_city": "Chicago"
+  },
+  {
+    "id": 76,
+    "name": "CoreSystems Inc",
+    "industry": "PropTech",
+    "annual_revenue_usd": 204095885.15,
+    "employees": 4450,
+    "hq_city": "Denver"
+  },
+  {
+    "id": 77,
+    "name": "CoreLabs",
+    "industry": "PropTech",
+    "annual_revenue_usd": 195043667.93,
+    "employees": 4789,
+    "hq_city": "Toronto"
+  },
+  {
+    "id": 78,
+    "name": "ApexDigital",
+    "industry": "SaaS",
+    "annual_revenue_usd": 471399457.89,
+    "employees": 2451,
+    "hq_city": "Berlin"
+  },
+  {
+    "id": 79,
+    "name": "CoreTech Corp",
+    "industry": "LogiTech",
+    "annual_revenue_usd": 110101106.49,
+    "employees": 3575,
+    "hq_city": "Denver"
+  },
+  {
+    "id": 80,
+    "name": "ApexTech",
+    "industry": "PropTech",
+    "annual_revenue_usd": 362228598.12,
+    "employees": 3833,
+    "hq_city": "Sydney"
+  },
+  {
+    "id": 81,
+    "name": "FluxDigital Group",
+    "industry": "AdTech",
+    "annual_revenue_usd": 282413795.52,
+    "employees": 227,
+    "hq_city": "San Francisco"
+  },
+  {
+    "id": 82,
+    "name": "CoreSystems Corp",
+    "industry": "SaaS",
+    "annual_revenue_usd": 130448078.8,
+    "employees": 2686,
+    "hq_city": "Chicago"
+  },
+  {
+    "id": 83,
+    "name": "BoltIO",
+    "industry": "PropTech",
+    "annual_revenue_usd": 139489179.51,
+    "employees": 3458,
+    "hq_city": "Seattle"
+  },
+  {
+    "id": 84,
+    "name": "NovaAI",
+    "industry": "CleanTech",
+    "annual_revenue_usd": 26516761.32,
+    "employees": 2871,
+    "hq_city": "Chicago"
+  },
+  {
+    "id": 85,
+    "name": "NovaLabs Corp",
+    "industry": "E-Commerce",
+    "annual_revenue_usd": 419694808.72,
+    "employees": 1253,
+    "hq_city": "Chicago"
+  },
+  {
+    "id": 86,
+    "name": "FluxAI Corp",
+    "industry": "LogiTech",
+    "annual_revenue_usd": 349882753.14,
+    "employees": 3026,
+    "hq_city": "Austin"
+  },
+  {
+    "id": 87,
+    "name": "SparkDigital Inc",
+    "industry": "HealthTech",
+    "annual_revenue_usd": 482378026.13,
+    "employees": 890,
+    "hq_city": "Miami"
+  },
+  {
+    "id": 88,
+    "name": "ApexHub Group",
+    "industry": "PropTech",
+    "annual_revenue_usd": 470764563.97,
+    "employees": 1629,
+    "hq_city": "San Francisco"
+  },
+  {
+    "id": 89,
+    "name": "SparkCloud",
+    "industry": "Cybersecurity",
+    "annual_revenue_usd": 425221472.92,
+    "employees": 4923,
+    "hq_city": "Berlin"
+  },
+  {
+    "id": 90,
+    "name": "NovaDigital Ltd",
+    "industry": "CleanTech",
+    "annual_revenue_usd": 214474817.61,
+    "employees": 3040,
+    "hq_city": "San Francisco"
+  },
+  {
+    "id": 91,
+    "name": "DriftIO",
+    "industry": "PropTech",
+    "annual_revenue_usd": 411254293.59,
+    "employees": 869,
+    "hq_city": "Los Angeles"
+  },
+  {
+    "id": 92,
+    "name": "PeakAI Group",
+    "industry": "HealthTech",
+    "annual_revenue_usd": 367030754.35,
+    "employees": 2217,
+    "hq_city": "Miami"
+  },
+  {
+    "id": 93,
+    "name": "DriftAI",
+    "industry": "AdTech",
+    "annual_revenue_usd": 134563571.26,
+    "employees": 2016,
+    "hq_city": "Singapore"
+  },
+  {
+    "id": 94,
+    "name": "NovaHub Corp",
+    "industry": "LogiTech",
+    "annual_revenue_usd": 285139897.52,
+    "employees": 3109,
+    "hq_city": "Boston"
+  },
+  {
+    "id": 95,
+    "name": "ApexAI Corp",
+    "industry": "LogiTech",
+    "annual_revenue_usd": 106453865.16,
+    "employees": 2121,
+    "hq_city": "Boston"
+  },
+  {
+    "id": 96,
+    "name": "ArcDigital Ltd",
+    "industry": "CleanTech",
+    "annual_revenue_usd": 5570481.66,
+    "employees": 1570,
+    "hq_city": "San Francisco"
+  },
+  {
+    "id": 97,
+    "name": "ZenTech",
+    "industry": "E-Commerce",
+    "annual_revenue_usd": 345459365.05,
+    "employees": 4025,
+    "hq_city": "Denver"
+  },
+  {
+    "id": 98,
+    "name": "ApexWorks",
+    "industry": "PropTech",
+    "annual_revenue_usd": 346047684.07,
+    "employees": 2513,
+    "hq_city": "London"
+  },
+  {
+    "id": 99,
+    "name": "SparkIO",
+    "industry": "CleanTech",
+    "annual_revenue_usd": 172206818.38,
+    "employees": 4513,
+    "hq_city": "Boston"
+  },
+  {
+    "id": 100,
+    "name": "PeakAI",
+    "industry": "Cybersecurity",
+    "annual_revenue_usd": 115653751.63,
+    "employees": 1582,
+    "hq_city": "Boston"
+  }
+]
