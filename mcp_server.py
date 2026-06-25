@@ -212,11 +212,25 @@ def _fmt(companies: list[dict]) -> str:
 if __name__ == "__main__":
     mode = "AUTHENTICATED" if REQUIRE_AUTH else "PUBLIC (no auth)"
     transport = "sse" if "--sse" in sys.argv else "stdio"
-    port = int(os.environ.get("PORT", 8000))
     print(f"Starting Company Database MCP server [{mode}] transport={transport}")
     if REQUIRE_AUTH and not API_KEY:
         print("WARNING: --auth flag set but API_KEY env var is empty!")
     if transport == "sse":
-        mcp.run(transport="streamable-http")
+        import uvicorn
+        from starlette.applications import Starlette
+        from starlette.requests import Request
+        from starlette.responses import JSONResponse
+        from starlette.routing import Mount, Route
+
+        async def health(request: Request) -> JSONResponse:
+            return JSONResponse({"status": "ok", "server": "Company Database MCP"})
+
+        mcp_app = mcp.streamable_http_app()
+        app = Starlette(routes=[
+            Route("/", health),
+            Route("/health", health),
+            Mount("/mcp", app=mcp_app),
+        ])
+        uvicorn.run(app, host="0.0.0.0", port=PORT)
     else:
         mcp.run(transport="stdio")
