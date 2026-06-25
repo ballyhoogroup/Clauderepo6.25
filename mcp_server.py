@@ -208,7 +208,12 @@ def _fmt(companies: list[dict]) -> str:
 
 if __name__ == "__main__":
     mode = "AUTHENTICATED" if REQUIRE_AUTH else "PUBLIC (no auth)"
-    print(f"Starting Company Database MCP server [{mode}]")
+    transport = "sse" if "--sse" in sys.argv else "stdio"
+    port = int(os.environ.get("PORT", 8000))
+    print(f"Starting Company Database MCP server [{mode}] transport={transport}")
     if REQUIRE_AUTH and not API_KEY:
         print("WARNING: --auth flag set but API_KEY env var is empty!")
-    mcp.run(transport="stdio")
+    if transport == "sse":
+        mcp.run(transport="sse", host="0.0.0.0", port=port)
+    else:
+        mcp.run(transport="stdio")
