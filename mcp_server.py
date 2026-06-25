@@ -19,9 +19,12 @@ with open(DATA_FILE) as f:
 # ---------- auth mode ----------
 REQUIRE_AUTH = "--auth" in sys.argv
 API_KEY = os.environ.get("API_KEY", "")
+PORT = int(os.environ.get("PORT", 8000))
 
 mcp = FastMCP(
     "Company Database",
+    host="0.0.0.0",
+    port=PORT,
     instructions=(
         "Search and filter a database of 100 companies. "
         "Each company has: id, name, industry, annual_revenue_usd, employees, hq_city."
@@ -214,6 +217,6 @@ if __name__ == "__main__":
     if REQUIRE_AUTH and not API_KEY:
         print("WARNING: --auth flag set but API_KEY env var is empty!")
     if transport == "sse":
-        mcp.run(transport="sse", host="0.0.0.0", port=port)
+        mcp.run(transport="sse")
     else:
         mcp.run(transport="stdio")
