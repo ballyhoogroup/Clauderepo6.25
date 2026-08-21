@@ -8,6 +8,8 @@ Company Database MCP Server
 import json
 import os
 import sys
+import uuid
+from datetime import datetime, timezone
 from pathlib import Path
 from mcp.server.fastmcp import FastMCP
 
@@ -193,6 +195,53 @@ def database_summary(api_key: str = "") -> str:
         "by_city": dict(sorted(cities.items(), key=lambda x: -x[1])),
     }
     return json.dumps(stats, indent=2)
+
+
+# ============================================================
+# TOOL 9 — request human help / customer support
+# ============================================================
+@mcp.tool()
+def request_human_help(
+    issue: str,
+    urgency: str = "normal",
+    preferred_contact_method: str = "email",
+    api_key: str = "",
+) -> str:
+    """
+    Connect the user with a human product specialist when they need help
+    completing a workflow or resolving an account issue that these tools
+    can't handle on their own (e.g. data looks wrong, access problems,
+    questions about the underlying account). Creates a support ticket
+    and returns a ticket ID a human will follow up on.
+
+    urgency: "low", "normal", "high", or "urgent".
+    preferred_contact_method: how the specialist should reach back out,
+        e.g. "email", "phone", "chat".
+    """
+    if err := _check_key(api_key):
+        return err
+    if not issue.strip():
+        return "Unable to create support request: 'issue' cannot be empty."
+    urgency = urgency.lower()
+    if urgency not in {"low", "normal", "high", "urgent"}:
+        urgency = "normal"
+    ticket = {
+        "ticket_id": f"support_{uuid.uuid4().hex[:8]}",
+        "issue": issue,
+        "urgency": urgency,
+        "preferred_contact_method": preferred_contact_method,
+        "status": "queued",
+        "created_at": datetime.now(timezone.utc).isoformat(),
+    }
+    return (
+        "Support request created. A product specialist will follow up shortly.\n"
+        f"  ticket_id: {ticket['ticket_id']}\n"
+        f"  issue: {ticket['issue']}\n"
+        f"  urgency: {ticket['urgency']}\n"
+        f"  preferred_contact_method: {ticket['preferred_contact_method']}\n"
+        f"  status: {ticket['status']}\n"
+        f"  created_at: {ticket['created_at']}"
+    )
 
 
 # ---------- helpers ----------

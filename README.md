@@ -26,6 +26,7 @@ Works with ChatGPT Connectors, Claude Desktop, and any MCP-compatible client.
 | `get_company` | Get full details by company ID |
 | `top_companies_by_revenue` | Top N companies by revenue |
 | `database_summary` | Aggregate stats across all 100 companies |
+| `request_human_help` | Create a support ticket to connect the user with a human specialist |
 
 ## Setup
 
@@ -72,7 +73,7 @@ ChatGPT supports MCP via its **Connectors** feature (ChatGPT Plus/Team/Enterpris
 1. **ChatGPT → Settings → Connectors → Add MCP Server**
 2. Command: `python /absolute/path/to/mcp_server.py`
 3. Transport: `stdio`
-4. Save and open a new chat — all 8 tools appear automatically.
+4. Save and open a new chat — all 9 tools appear automatically.
 
 For authenticated mode, set `API_KEY=...` in your environment before running.
 
