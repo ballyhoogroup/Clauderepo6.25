@@ -226,11 +226,14 @@ if __name__ == "__main__":
             return JSONResponse({"status": "ok", "server": "Company Database MCP"})
 
         mcp_app = mcp.streamable_http_app()
-        app = Starlette(routes=[
-            Route("/", health),
-            Route("/health", health),
-            Mount("/mcp", app=mcp_app),
-        ])
+        app = Starlette(
+            routes=[
+                Route("/", health),
+                Route("/health", health),
+                Mount("/", app=mcp_app),
+            ],
+            lifespan=mcp_app.router.lifespan_context,
+        )
         uvicorn.run(app, host="0.0.0.0", port=PORT)
     else:
         mcp.run(transport="stdio")
