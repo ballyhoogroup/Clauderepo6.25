@@ -225,12 +225,22 @@ if __name__ == "__main__":
         async def health(request: Request) -> JSONResponse:
             return JSONResponse({"status": "ok", "server": "Company Database MCP"})
 
+        # streamable_http_app() already serves its endpoint at "/mcp"
+        # internally, so it must be mounted at "/" (not "/mcp") or the
+        # real path becomes "/mcp/mcp". Its lifespan starts the session
+        # manager's task group; Starlette doesn't propagate a mounted
+        # sub-app's lifespan on its own, so it must be passed through
+        # explicitly or every request 500s with "Task group is not
+        # initialized".
         mcp_app = mcp.streamable_http_app()
-        app = Starlette(routes=[
-            Route("/", health),
-            Route("/health", health),
-            Mount("/mcp", app=mcp_app),
-        ])
+        app = Starlette(
+            routes=[
+                Route("/", health),
+                Route("/health", health),
+                Mount("/", app=mcp_app),
+            ],
+            lifespan=mcp_app.router.lifespan_context,
+        )
         uvicorn.run(app, host="0.0.0.0", port=PORT)
     else:
         mcp.run(transport="stdio")
