@@ -53,26 +53,53 @@ API_KEY=mysecretkey python mcp_server.py --auth
 Every tool requires an `api_key` argument matching the `API_KEY` env var.
 Calls with a missing or wrong key return `"Unauthorized: provide a valid api_key argument."`
 
-### HTTP/SSE mode (for remote access)
+### HTTP mode (for remote access)
 
 ```bash
 # Public
-mcp run mcp_server.py --transport sse --port 8000
+python mcp_server.py --sse
 
 # Authenticated
-API_KEY=mysecretkey mcp run mcp_server.py --transport sse --port 8000 --auth
+API_KEY=mysecretkey python mcp_server.py --sse --auth
 ```
 
-Connect ChatGPT to: `http://localhost:8000/sse`
+This starts a Streamable HTTP MCP endpoint at `http://localhost:8000/mcp`
+(plus `/` and `/health` for health checks). `PORT` is read from the
+environment if set (defaults to 8000).
+
+## Deploy to Render
+
+1. Push this repo to GitHub (already done if you're reading this from the repo).
+2. In the Render dashboard: **New → Blueprint**, pick this repo. Render will
+   read `render.yaml` and configure the service automatically
+   (`pip install -r requirements.txt` / `python mcp_server.py --sse`).
+   - No `render.yaml`? Create a **Web Service** manually instead, with:
+     - Runtime: Python 3
+     - Build command: `pip install -r requirements.txt`
+     - Start command: `python mcp_server.py --sse`
+3. To require an API key, add an `API_KEY` env var in the Render dashboard
+   and change the start command to `python mcp_server.py --sse --auth`.
+4. Deploy. Render assigns an HTTPS URL like `https://company-db-mcp.onrender.com`.
+   - MCP endpoint (for clients): `https://company-db-mcp.onrender.com/mcp`
+   - Health check: `https://company-db-mcp.onrender.com/health`
+
+Free-tier Render web services spin down after inactivity, so the first
+request after a period of no traffic may take ~30-60s to respond.
 
 ## Connect to ChatGPT
 
 ChatGPT supports MCP via its **Connectors** feature (ChatGPT Plus/Team/Enterprise).
 
+**Local (stdio):**
 1. **ChatGPT → Settings → Connectors → Add MCP Server**
 2. Command: `python /absolute/path/to/mcp_server.py`
 3. Transport: `stdio`
 4. Save and open a new chat — all 8 tools appear automatically.
+
+**Remote (e.g. after deploying to Render):**
+1. **ChatGPT → Settings → Connectors → Add MCP Server**
+2. URL: `https://<your-render-service>.onrender.com/mcp`
+3. Transport: Streamable HTTP
 
 For authenticated mode, set `API_KEY=...` in your environment before running.
 
@@ -95,6 +122,10 @@ Add to `claude_desktop_config.json`:
 ```
 
 Add `"--auth"` to `args` to enable authentication enforcement.
+
+For a remote deployment (e.g. Render), add it as a custom connector instead:
+**Claude.ai / Claude Desktop → Settings → Connectors → Add custom connector**,
+with URL `https://<your-render-service>.onrender.com/mcp`.
 
 ## Testing with MCP CLI
 
